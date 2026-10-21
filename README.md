@@ -1,8 +1,8 @@
-# PSOC&trade; Edge MCU: BTstack OTA 
+# PSOC&trade; Edge MCU: BTstack OTA
 
-This code example demonstrates an over-the-air (OTA) firmware update via a Bluetooth&reg; interface using the Arm&reg; Cortex&reg; M33 CPU on Infineon's PSOC&trade; Edge MCU coupled with AIROC&trade; CYW55513 in the ModusToolbox&trade; environment. 
+This code example demonstrates an over-the-air (OTA) firmware update via a Bluetooth&reg; interface using the Arm&reg; Cortex&reg; M33 CPU on Infineon's PSOC&trade; Edge MCU coupled with AIROC&trade; CYW55513 in the ModusToolbox&trade; environment.
 
-In this example, the host – typically a PC – establishes a Bluetooth&reg; Low Energy (BLE) connection with the target PSOC&trade; Edge device. On the next reboot, MCUboot-based Edge Protect Bootloader handles image verification and upgrades. The upgrade can either be overwrite-based or swap-based. 
+In this example, the host – typically a PC – establishes a Bluetooth&reg; Low Energy (BLE) connection with the target PSOC&trade; Edge device. On the next reboot, MCUboot-based Edge Protect Bootloader handles image verification and upgrades. The upgrade can either be overwrite-based or swap-based.
 
 - In an overwrite-based upgrade, the new image from the secondary slot is simply copied to the primary slot after a successful validation – with no way to revert the upgrade if the new image is inoperable
 
@@ -17,21 +17,21 @@ In the default configuration of the code example, secure boot and secure updates
 This example has been tested with the following (out-of-box) configurations:
 
 1. Device lifecycle - Development
-2. Secure Boot - Disabled 
+2. Secure Boot - Disabled
 
 To know more about the OTA library usage, see the README files of *ota-update* and *ota-bootloader-abstraction* libraries.
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-psoc-edge-btstack-ota)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyMzk4MjAiLCJTcGVjIE51bWJlciI6IjAwMi0zOTgyMCIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBCVHN0YWNrIE9UQSIsInJpZCI6InZhc3VtYS5uYXJheWFuYUBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjIuMS4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyMzk4MjAiLCJTcGVjIE51bWJlciI6IjAwMi0zOTgyMCIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBCVHN0YWNrIE9UQSIsInJpZCI6InZhc3VtYS5uYXJheWFuYUBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjIuMi4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
 
 See the [Design and implementation](docs/design_and_implementation.md) for the functional description of this code example.
 
 
 ## Requirements
 
-- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.7)
-- Board support package (BSP) minimum required version: 1.0.0
+- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.8)
+- Board support package (BSP) minimum required version: 1.4.0
 - Programming language: C
 - Associated parts: All PSOC&trade; Edge E84 MCU parts
 - Python (tested with v3.13.7)
@@ -41,8 +41,8 @@ See the [Design and implementation](docs/design_and_implementation.md) for the f
 
 - GNU Arm&reg; Embedded Compiler v14.2.1 (`GCC_ARM`) – Default value of `TOOLCHAIN`
 - Arm&reg; Compiler v6.22 (`ARM`)
-- IAR C/C++ Compiler v9.50.2 (`IAR`)
-- LLVM Embedded Toolchain for Arm&reg; v19.1.5 (`LLVM_ARM`)
+- IAR C/C++ Compiler v9.70.4 (`IAR`)
+- Arm&reg; Toolchain for Embedded v19.1.5 (`LLVM_ARM`)
 
 
 ## Supported kits (make variable 'TARGET')
@@ -74,11 +74,11 @@ This example requires no additional software or tools.
 <details><summary><b>Add the Edge Protect Bootloader to application</b></summary>
 
 1. Add *proj_bootloader* to this code example as a first step. Follow steps 2 to 9 in the **Operation** section of the [Edge Protect Bootloader](https://github.com/Infineon/mtb-example-edge-protect-bootloader) code example's *README.md* file
-  
-  > **Note:** 
+
+  > **Note:**
   > 1. [Edge Protect Bootloader](https://github.com/Infineon/mtb-example-edge-protect-bootloader) *README.md* describes how to add the bootloader to **Basic Secure App**. Add it to **this** code example instead
   > 2. (For the `LLVM_ARM` compiler) **Edge Protect Bootloader** does not support `LLVM_ARM`. In the *proj_bootloader* directory, edit the *Makefile* to force other supported compilers for EPB (for example: `TOOLCHAIN=GCC_ARM`)
- 
+
 </details>
 
 <details><summary><b>Configure the memory map</b></summary>
@@ -95,7 +95,7 @@ This example requires no additional software or tools.
     COMBINE_SIGN_JSON?=./bsps/TARGET_$(TARGET)/config/GeneratedSource/boot_with_bldr.json
     ```
 
-4. Ensure IMG_TYPE is set to BOOT as shown below 
+4. Ensure IMG_TYPE is set to BOOT as shown below
 
     ```
      IMG_TYPE=BOOT
@@ -113,9 +113,9 @@ This example requires no additional software or tools.
 
 <details><summary><b>Build the application image for the overwrite update</b></summary>
 
-To perform the updates, build the image in update mode as described: 
+To perform the updates, build the image in update mode as described:
 
-7. Open the *common.mk* file and set `IMG_TYPE` to `UPDATE` as shown: 
+7. Open the *common.mk* file and set `IMG_TYPE` to `UPDATE` as shown:
 
     ```
      IMG_TYPE=UPDATE
@@ -126,7 +126,7 @@ To perform the updates, build the image in update mode as described:
       ```
       UPDATE_TYPE?=overwrite
       ```
-    
+
   > **Note:** When you set the `IMG_TYPE` to `UPDATE`, the `COMBINE_SIGN_JSON` variable is set automatically in *common.mk*, depending on the value of `UPDATE_TYPE`
 
 9. Clean and build the application; **do not program** the application. See [Using the code example](docs/using_the_code_example.md) for instructions on creating a project, opening it in various supported IDEs, and performing tasks such as cleaning and building the application.
@@ -144,8 +144,8 @@ To perform the updates, build the image in update mode as described:
     ```
     ./WsOtaUpgrade.exe /file ./../build/ota-update.tar
     ```
-   
-  > **Note:** 
+
+  > **Note:**
   > 1. the *ota-update.tar* file is generated in the *<My_BTSTACK_OTA_example>/build/* directory when the code example is compiled with `IMG_TYPE?=UPDATE`
   > 2.  See [btsdk-peer-apps-ota](https://github.com/Infineon/btsdk-peer-apps-ota) for more information on the btsdk peer applications
 
@@ -158,30 +158,30 @@ To perform the updates, build the image in update mode as described:
 13. After device selection, **Start** the image transfer for the firmware upgrade
 
  **Figure 3.Start firmware upgrade**
- 
+
  ![](images/ws_ota_upgrade.png)
- 
+
 
  **Figure 4. Terminal output for firmware transfer**
 
 ![](images/ota_ble_download_start.png)
 
 
-14.  After successful transfer, you will see the success message on the window. Application will issue a *DEVICE RESET* on successful download of the application 
+14.  After successful transfer, you will see the success message on the window. Application will issue a *DEVICE RESET* on successful download of the application
 
  **Figure 5. Firmware transfer successful**
- 
+
  ![](images/ble-transfer-success.png)
 
- 
+
  **Figure 6. Terminal output for firmware transfer completed**
 
  ![](images/ota_ble_download_complete.png)
 
 
-15. On next reset, the Edge Protect Bootloader will validate the images in the secondary slot, copy them to the primary slot, and boot the application 
+15. On next reset, the Edge Protect Bootloader will validate the images in the secondary slot, copy them to the primary slot, and boot the application
 
- **Figure 7. Terminal output for image validation** 
+ **Figure 7. Terminal output for image validation**
 
  ![](images/bootloader_image_validation.png)
 
@@ -194,7 +194,7 @@ To perform the updates, build the image in update mode as described:
 
 
 **Figure 9. Terminal output for booting upgrade image**
-   
+
  ![](images/bootloader_launching_next_app.png)
 
 </details>
@@ -210,19 +210,19 @@ To perform the updates, build the image in update mode as described:
     ```
     UPDATE_TYPE?=swap
     ```
-    
+
   > **Note:** When you select the `IMG_TYPE` to `UPDATE`, `COMBINE_SIGN_JSON` variable is set automatically in the *common.mk* file, depending on the value of `UPDATE_TYPE`
 
 18. Navigate to **Memory** tab in the Device Configurator and confirm the **swap_scratch** and **swap_status** regions exist, as shown below:
 
 **Figure 10. Terminal output for configuring Memory for swap**
-   
+
  ![](images/swap_update_memconfig.png)
- 
+
 19. Navigate to **Solutions** > **Edge Protect Bootloader Solution** and set **UPDATE_TYPE** to **swap**
 
 **Figure 11. Terminal output for configuring bootloader solution for swap**
-   
+
  ![](images/swap_update_config_bootloader_solution.png)
 
 20. Build and program the application. See [Using the code example](docs/using_the_code_example.md) for instructions on creating a project, opening it in various supported IDEs, and performing tasks, such as building, programming, and debugging the application within the respective IDEs
@@ -264,6 +264,7 @@ Document title: *CE239820 – PSOC&trade; Edge MCU: BTstack OTA*
  1.x.0   | New code example <br> Early access release
  2.0.0   | GitHub release
  2.1.0   | Updated design files to fix ModusToolbox&trade; v3.7 build warnings
+ 2.2.0   | Updated to support btstack-integration v7.X <br> Updated Makefile to improve functionality
 <br>
 
 

@@ -59,7 +59,8 @@ COMPONENTS+=FREERTOS RTOS_AWARE
 COMPONENTS+=WICED_BLE
 
 # Like COMPONENTS, but disable optional code that was enabled by default.
-DISABLE_COMPONENTS=
+DISABLE_COMPONENTS+=MW_IFX_MCUBOOT_PSE84
+DISABLE_COMPONENTS+= MW_WOLFSSL
 
 CORE=CM33
 CORE_NAME=CM33_0
@@ -115,6 +116,9 @@ LDLIBS=
 # Path to the linker script to use (if empty, use the default linker script).
 LINKER_SCRIPT=
 
+#Ignore MCUboot files, they are not needed for this project.
+MCUBOOT_ROOT = $(SEARCH_ifx-mcuboot-pse84)
+CY_IGNORE += $(MCUBOOT_ROOT)
 ################################################################################
 # Paths
 ################################################################################
